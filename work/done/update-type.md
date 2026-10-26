@@ -146,3 +146,6 @@ Each place below imports what it needs with
 * **Documents.** docs/01: the `lib/` listing names `update.ts`, and the
   starter sentence says the shape is declared once, as `Started` in
   `src/lib/update.ts`. No docs/03 change and no ADR, as the page said.
+* **Milestone 1.1.** This delivery settles the paragraph's clause that the
+  code repeated across features has one shared copy, for the update type
+  and the starter shape. (Moved from its docs/06 line on 2026-10-26.)

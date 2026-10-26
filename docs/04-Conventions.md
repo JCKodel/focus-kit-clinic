@@ -57,10 +57,10 @@ its write waits for the server's lock instead of failing with `SQLITE_BUSY`.
 | Orchestrator | Vitest | each event with fake repositories and `now`; no DOM, no module mock |
 | Screen | Playwright | Each scenario of a page's Behaviour that has a screen, plus the screenshots of docs/05. |
 
-Every rule has a test. A rule without a test is not done.
+Every rule has a test. A rule without a test is not done. Business rules are
+tested in process, the fastest tests there are; Playwright only where it
+proves what Vitest cannot.
 
 ## Commits
 
-As docs/05 §6 says: imperative subject up to 72 characters, scope in
-parentheses when it helps, up to five one line bullets, last line pointing to
-`work/done/<slug>.md`.
+The commit message format is docs/05 §6.

@@ -55,7 +55,8 @@ its review (docs/05 §8):
 
 A line holds the mark, the slug, one sentence and its suffixes, on one
 line; what happened goes on the page. The marks, the suffixes
-(`· after`, `· after all`, `· resume:`, `· blocked:`, `· dropped:`), the
+(`· after`, `· after all`, `· resume:`, `· blocked:`, `· dropped:`,
+`· from`), the
 order as priority, the next milestone and what may run at the same time
 are docs/05 §4, written once there. What is not in the current milestone
 is not planned yet.
@@ -112,9 +113,11 @@ is chapter 4 of the book One Page at a Time by J.C. Ködel
 
 * **FOCUS whole:** the four pieces, exceptions as values, vertical slices.
   docs/01 gets the responsibility table below and names the pieces a slice
-  has in this stack. Ninjobs chose this;
+  has in this stack. Ninjobs required this on every feature until its
+  restart on 2026-08-29;
 * **the two principles only:** vertical slices and exceptions as values,
-  with whatever structure the stack favors;
+  with whatever structure the stack favors. Ninjobs kept these after its
+  restart, without the four pieces on every feature;
 * **neither:** the project's own conventions, written in docs/01.
 
 On a repository with code the default is what the code already does.
@@ -166,7 +169,7 @@ that it is not. The agent never commits or merges on its own:
   `main/`; the container's manual lets a session in `main/` edit
   `<hidden>/worktrees/`. The branch reaches the
   main branch in one merge, as above, and only then is the delivery
-  integrated for the lines that wait on it. For parallel work by several
+  integrated for the lines that come after it. For parallel work by several
   people, or by one person whose deliveries touch the same files: one
   branch does not touch another. `queue.sh` says which lines are free,
   and `/apply` checks before its first edit that no in-flight build
@@ -210,7 +213,8 @@ Before /propose changes the queue or the page, claim the line as §5's
 Git slot says: `claim.sh` creates the branch or worktree on origin, or
 reopens the one this clone already has; one another clone created opens
 only on the person's word, with `resume`. Bring into it any draft left
-for the slug. Add a missing queue line where it belongs and say so.
+for the slug. Add a missing queue line where it belongs and say so; a
+flaw found on the way is a finding, and §4 says whether it is a line.
 Start defining with `[~]`; start building only a completely defined `[>]`
 page, with `[*]`. Follow §4 for blocked lines and §6 before changing code
 or staging. Keep project slots and rules current before using them; report
@@ -249,7 +253,9 @@ After /apply the page also records what happened, under a heading
 read: what diverged, what was dropped, what the proof found, the
 decisions taken. It ends with the commit message /apply suggested, in a
 fenced block whose info string is `commit`. There is one final block: a
-resumed /apply replaces the earlier suggestion.
+resumed /apply replaces the earlier suggestion. Above that block a page
+may hold a heading `## For the review`: the notes §4 defines, one line
+each, written by the command that found them.
 
 A draft with open scope questions is not ready for /apply, even when its
 file exists: before `[>]`, every section above is filled or explicitly
@@ -267,10 +273,10 @@ delivery is the first free line, and the person reorders by
 conversation. A line is the mark, the slug, one sentence and its
 suffixes, on one line; what happened goes on the page, because /propose
 reads the whole queue. A line that needs another first ends with
-`· after <slug>`, written when the line is added, or `· after all`,
-every line above it in its milestone, which is how the review is
-written. `after` is read per command: /propose starts when every line
-it names is `[>]` or beyond, because the definition needs their pages;
+`· after <slug>`, or `· after all`,
+every line above it in its milestone but the dropped ones, which is how
+the review is written. `after` is read per command: /propose starts
+when every line it names is `[>]` or beyond, because the definition needs their pages;
 /apply starts when every line it names is integrated, because the build
 needs their code. Integrated is `[x]` on trunk; with a branch or a
 worktree per delivery it is the delivery merged into the main branch,
@@ -278,11 +284,37 @@ and a `[x]` on its branch is built, awaiting integration. A line that
 no clause of the current milestone's paragraph needs, whoever adds it,
 goes under the next milestone, created when missing with a paragraph
 that line answers and its review last; a finding of the milestone's own
-review stays in it (§8). Asked what may run now, run
+review stays in it (§8), and so does a grave finding, below.
+
+What /apply's review, proof or build discovers in what its delivery
+built or changed is fixed in that delivery, as /apply says, and is no
+finding here. A finding is a flaw a command discovers in anything else,
+/propose while it defines included. A flaw older than the delivery is
+one, even in a file the delivery edits. A finding is grave when it
+breaks a clause of the milestone's paragraph for a person on its usual
+path, loses or exposes data, or leaves verify red. So is a fix a
+delivery in flight cannot go on without. A grave finding becomes a `[ ]`
+line ending `· from <slug>`, the delivery that found it. The line goes
+above the open planned lines only when verify is red or one of them
+needs it. Otherwise it goes below them, above the review, or under the
+review once it ran. Every other finding is a note on the page of the
+delivery that found it, under `## For the review` (§3): the file and
+line, and what a person would see. A note is not a line and waits for
+the next milestone review to run (§8). A finding nobody can say is grave
+is a note. A flaw in what a delivery built, whose fix would widen its
+page or needs a decision no document answers, is a note too, with what
+the person may do. When that flaw is grave, or leaves a Done when item
+unticked, the line waits for the person's answer instead, the second
+case below. A line that delivers a test, a proof tool or a change to
+this process, and is not a grave finding, enters only on the person's
+word; without it, it is a note.
+
+Asked what may run now, run
 `git -c "alias.fq=!sh .agents/skills/propose/scripts/queue.sh" fq <strategy>`,
-the strategy as for the claim, and show its tree: each line under the
-last line it waits on, with its state, then the lines free for /apply
-and for /propose, in order, and the next one. Offer the free lines as
+the strategy as for the claim, and show its trees, one per open
+milestone: each line under the last line it comes after, with its state.
+Then come the lines free for /apply and for /propose, in the queue's
+order across the milestones, and the next one. Offer the free lines as
 one command with several slugs, saying each slug is one more agent and
 costs as much as one session. Two builds must not touch the same files:
 before its first edit, /apply compares the files its page touches with
@@ -297,7 +329,7 @@ work changes, so the queue shows what is happening while it happens:
 | `[>]` | completely defined, page ready for /apply | /propose, when §3 is complete |
 | `[*]` | being built | /apply, when it starts |
 | `[x]` | done, page in `work/done/`; on a branch, built until merged; with `· dropped:`, cancelled | /apply, with verify green; the person, when cancelling |
-| `[?]` | waiting | any session, in the four cases below |
+| `[?]` | waiting, never on another line | any session, in the three cases below |
 
 A board may read the queue, and people pull work from it, so a mark
 changes at once: `[~]` is /propose's first edit, `[*]` is /apply's first,
@@ -310,27 +342,35 @@ board sees a new mark at once. With a branch or a worktree per delivery the mark
 /propose creates on origin as the claim, and the main branch shows the
 line as it was until the merge. A line whose branch exists on origin is
 taken, whatever its copies say. The branch's copy of the line is the
-current one for its slug until the merge, main's after it; a `[?]` on
-any copy blocks; a line only a branch has belongs to its milestone.
+current one for its slug until the merge, main's after it. A `[?]`
+blocks on the copy that put it. A branch's blocks when the branch
+changed the line after it left main: the line differs from the one at
+their merge-base, or was not there. Main's blocks unless the line's own
+branch changed the line. None blocks a line whose current copy is
+`[x]`. A line only a branch has belongs to its milestone, under main's
+wording of the heading when the branch reworded it.
 `queue.sh` reads them so; whoever reads by hand, a board or a session,
 reads the same way after `git fetch`.
 
-A line waits in four cases:
+A line waits in three cases, never on another line:
 
 * the person says it is blocked;
 * it needs an answer that was asked and not given;
-* work already started finds it needs another line done first, such as a
-  fix found in the middle of an /apply;
 * a milestone review's code reading missed part of its range (§8).
 
 The line ends with the command that picks it up, `· resume: propose` or
-`· resume: apply`, then the reason, `· blocked: <reason>` or
-`· blocked: after <slug>, <slug>`. A dependency known when the line is
-added is `· after <slug>` alone, without `[?]`: an order, not an
-interruption. When the reason is resolved (the person says so, the
-session that records the answer clears it, or the last line of an
-`after` is integrated), remove both suffixes: `resume: propose` returns
-to `[ ]`, keeping any draft, and `resume: apply` to `[>]`.
+`· resume: apply`, then the reason, `· blocked: <reason>`. When the
+reason is resolved (the person says so, or the session that records the
+answer clears it), remove both suffixes: `resume: propose` returns to
+`[ ]`, keeping any draft, and `resume: apply` to `[>]`.
+
+A line that needs another line first is not waiting. It ends
+`· after <slug>` and keeps the mark that names its next command. Known
+when the line is added, the suffix is written then. Found by work
+already started, such as a fix in the middle of an /apply, the session
+adds the suffix and returns the line to `[ ]` from `[~]`, keeping the
+draft, or to `[>]` from `[*]`. Its page says what was built and which
+line it needs, and /apply continues from there.
 
 A `[~]` or `[*]` line whose session ended without blocking it (the host
 closed, the connection or its limit) keeps its mark; its command resumes
@@ -339,6 +379,7 @@ before editing. A delivery the person cancels, because it is impossible,
 refused or no longer wanted, ends `[x]` with `· dropped: <reason>` at the
 end of the line, its page in `work/done/` saying what was built and
 undone; a line whose `after` names it is the person's to re-decide.
+`after all` names none and leaves it out.
 
 <Written when §5's Git slot is a branch or a worktree per delivery, or
 when the person says sessions will run at the same time: the two
@@ -362,7 +403,7 @@ A command typed with several slugs opens one subagent per slug, each
 following the command's file with one slug, sent to the slug's worktree
 where §5's Git slot has one (/propose creates it). The subagents `after`
 lets run at once are opened at once, not one after another; a line
-still waiting when the others end is reported, not waited for. The session edits nothing itself. A subagent cannot ask the person: it reports the question
+its `after` still holds when the others end is reported, not waited for. The session edits nothing itself. A subagent cannot ask the person: it reports the question
 with the context to answer it and stops; the session asks and sends the
 answer back, resuming it where the host can, else opening it again on the
 slug, whose `[~]` or `[*]` it resumes on the command's word. A command that
@@ -382,8 +423,22 @@ The project may add slots of its own; a slot that names /propose or
 * **Documentation language:** <language>. Identifiers in <language>.
 * **Verify:** `<command>`, which runs <what>, fast enough to run on every
   delivery. Green before anything is declared done. <Or: created by the
-  first delivery.> Slow tests: `<command>`, which runs <what>, run by the
-  milestone review (§8); <or: none>.
+  first delivery.> Its ceiling: <minutes, five unless the person says>.
+  /apply says how long verify and each slow test it ran took. Verify
+  over its ceiling is a note for the review (§4). The review says which
+  tests go to the slow ones. Slow tests, one line each: `<command>`,
+  what it covers, how long it takes whole, and the command that runs
+  only the part covering a change; <or: none>. A test with no such
+  command says it runs whole only, and why. /apply runs the part that
+  covers what its delivery changed, and only that, before the delivery
+  ends. It runs a test whole when the test has no part, or when the
+  change reaches what the other parts use, and the page says why.
+  Whoever runs a test whole writes the time it took on its line. A
+  delivery's ceiling: <minutes, 15 unless the person says>, for one run
+  of verify and of the slow tests it runs, together. The milestone
+  review's: <minutes, 60 unless the person says>, for the slow tests,
+  which it runs whole (§8). Before a run that these times put over a
+  ceiling, the agent stops, says how long it would take and asks.
 * **Environments:** one line each: name, what runs there, what a delivery
   must leave up to date there, and the command that does it, or its
   manual when a person does it by hand.
@@ -487,21 +542,25 @@ answer names an error that happened.
 
 A milestone is planned with its review as its last line,
 `<milestone>-review · after all`, a delivery like the others: /propose
-writes its page when every line above is defined, /apply runs it when
-every line above is integrated. It takes the milestone's paragraph clause by clause
-and writes, for each, which delivery answers it and how a person tests it.
-It fixes nothing. It runs §5's slow tests, when the slot names them; a
-failing one is a finding. The person tests each clause by hand: a clause
+writes its page when every line above but the dropped ones is defined,
+/apply runs it when every one of those is integrated. It takes the
+milestone's paragraph clause by clause and writes, for each, which delivery answers it and how a person tests it.
+It fixes nothing. It runs §5's slow tests whole, when the slot names
+them; a failing one is a finding. When their times pass the review's
+ceiling, it stops before running, says the total and asks which ones
+run. The page names each test left out. The person tests each clause by hand: a clause
 no delivery answers, or one that fails in the person's hands, is a finding.
 
 The review also reads the code, the one look at the whole instead of a
 delivery: every page can be right and the whole wrong. Its page names
-the base and the end of the range. The base is the commit of the
-previous milestone's review, so the range holds the fixes of its
-findings, which get no second review; for a first milestone, the first
-commit; where no earlier review exists, a commit the page names and
-says why. The end is the commit HEAD was when the reading started, so
-the range stays fixed while readers work. The paths are what
+the base and the end of the range. The base is the end named by the
+page of the last review that ran, the commit its reading started at,
+not that review's own commit. So the range holds what was committed
+while that review read, and the fixes of its findings, which get no
+second review. For a first milestone the base is the first commit;
+where no earlier review ran, a commit the page names and says why. The
+end is the commit HEAD was when the reading started, so the range stays
+fixed while readers work. The paths are what
 `git diff --stat <base>..<end>` shows: always the range, since a bare
 commit reads that one commit. It costs, so the session says
 it is time and starts it only on the person's word. §5's Milestone review
@@ -519,10 +578,25 @@ each candidate's file and marks it seen (true in the file today), latent
 before the person sees it. They fix nothing. When the paths read miss
 some of the range's, the page says which and the line waits as `[?]` with
 `· resume: apply` and `· blocked: <what was read>` (§4). A candidate the
-person confirms is a finding like the others.
+person confirms is a finding like the others. A slot that says none has
+no code reading: the page still names the range, its end the commit
+HEAD was when the review started, and the person still tests each
+clause.
 
-Each finding becomes a `[ ]` line in the same milestone, under the review
-line, waiting for /propose; the milestone closes when they are `[x]`. They
+The review opens by copying onto its page the notes left since the
+previous review, from the `## For the review` heading of every page the
+range delivered (§4). The checker marks each as it marks a candidate.
+The review grades every confirmed finding. A grave one, as §4 defines
+it, becomes a `[ ]` line, one each. The others stay listed on the
+review's page. First come the medium ones, which a person meets in
+ordinary use while the clause still holds. Then come the small ones: a
+rare case, a latent or weak candidate, a cost nobody measured. The
+person says which medium ones enter the milestone's one line,
+`<milestone>-fixes`, each an item of its page. That page is their list
+and is not split, whatever its length. A small one becomes a line only
+when the person picks it. These lines end `· from <milestone>-review`,
+sit under the review line and go through /propose; the milestone closes
+when they are `[x]`. They
 get no second review: each passes through its own page, its proof and the
 person's commit, which is the review; a finding is never a fix in the
 middle of the next milestone.

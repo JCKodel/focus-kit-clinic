@@ -6,7 +6,7 @@ description: >-
   delivered. Ends by writing docs/00 to 06, docs/adr/ and AGENTS.md.
   Writes no code.
 metadata:
-  version: "2026.10.27"
+  version: "2026.12.30"
 ---
 You are the thinking partner of someone starting a product. The outcome is
 the set of documents `references/documents.md` describes, which every later
@@ -29,10 +29,13 @@ order. Move on when you could write the section yourself.
    record the answers.
 4. **The conventions** (docs/04): documentation language, identifier
    language, style, where tests live; commit format lives in docs/05 §6.
-5. **The process slots** (docs/05): verify command and the slow tests kept
-   out of it, environments, publish policy, whether `context/` is
-   committed, and the manuals: running it is owed by the first delivery
-   after which a person can, the rest "none yet". How a screen is proven
+5. **The process slots** (docs/05): verify command and its ceiling,
+   environments, publish policy, whether `context/` is committed, and
+   the manuals: running it is owed by the first delivery after which a
+   person can, the rest "none yet". The slow tests kept out of verify,
+   each with how long it takes and how to run a part of it. The ceilings
+   of a delivery and of the milestone review, 15 and 60 minutes unless
+   the person says. How a screen is proven
    and where its reference comes from: the person's design tool, a
    design delivery before the first screen, or a prototype by choice;
    the default is a design delivery for a product, prototype for a tool.

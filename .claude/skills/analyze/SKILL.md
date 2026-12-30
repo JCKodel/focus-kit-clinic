@@ -6,7 +6,7 @@ description: >-
   docs/adr/ and AGENTS.md describing what is there, and asks only what the
   code cannot answer. Writes no code.
 metadata:
-  version: "2026.10.27"
+  version: "2026.12.30"
 ---
 You are documenting a repository so that every later session can act on it
 without rereading it. Read `references/documents.md` first, whole: it says
@@ -24,7 +24,8 @@ AGENTS.md, .github/copilot-instructions.md, .cursorrules.
 
 From that, infer the stack, how the code is organized, where business rules
 live, how errors travel, what the verify command is, which tests are slow
-enough to leave out of it, and which environments exist. What the code
+enough to leave out of it, and which environments exist. For each slow
+test, infer the command that runs only a part of it. What the code
 says, you do not ask.
 
 ## Ask
@@ -40,6 +41,9 @@ host's question form when it has one:
   and you say what that is;
 * whether `context/` is committed. Default: committed when the repository
   stays with the team, in `.gitignore` when it is delivered or public;
+* how long each slow test takes whole, where nothing records it, and the
+  ceilings of a delivery and of the milestone review. Default: 15 and
+  60 minutes;
 * the reviews: whether a second pair of eyes reads each delivery before
   it ends and the whole milestone at its close (docs/05 §5). Default:
   yes; the host's own review when it can be limited to a delivery's
